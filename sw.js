@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'market-mitra-v1';
+const CACHE_NAME = 'market-mitra-v2';
 const APP_SHELL = [
   './',
   './index.html',
@@ -10,6 +10,9 @@ const APP_SHELL = [
   './js/dom.js',
   './js/math.js',
   './js/storage.js',
+  './js/i18n.js',
+  './js/firebase-config.js',
+  './js/cloud.js',
   './data/course.json',
   './assets/favicon.svg',
   './assets/icon-192.png',
@@ -40,11 +43,15 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
+  // Never cache cross-origin Firebase Auth / Firestore requests.
   if (url.origin !== self.location.origin) return;
 
   // Network-first for HTML and course JSON so updates roll out cleanly, falling back to cache offline.
   const isDynamic =
-    req.mode === 'navigate' || url.pathname.endsWith('/course.json') || url.pathname.endsWith('.html');
+    req.mode === 'navigate' ||
+    url.pathname.endsWith('/course.json') ||
+    url.pathname.endsWith('/course-en.json') ||
+    url.pathname.endsWith('.html');
 
   if (isDynamic) {
     event.respondWith(

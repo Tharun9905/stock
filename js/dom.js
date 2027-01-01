@@ -51,6 +51,10 @@ export const ICON_PATHS = Object.freeze({
   keyboard: 'M3 6h18a2 2 0 012 2v8a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2Zm3 4h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M6 14h12',
   trophy: 'M6 9H4a2 2 0 01-2-2V5h4m12 4h2a2 2 0 002-2V5h-4M6 4h12v5a6 6 0 01-12 0ZM12 15v5m-4 0h8',
   info: 'M22 12a10 10 0 11-20 0 10 10 0 0120 0ZM12 16v-4m0-4h.01',
+  user: 'M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8Z',
+  cloud: 'M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10Z',
+  logout: 'M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4m7 14 5-5-5-5m5 5H9',
+  globe: 'M12 2a10 10 0 100 20 10 10 0 000-20ZM2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10Z',
 });
 
 export function qs(sel, root = document) {
@@ -138,6 +142,29 @@ export function icon(name, size = 20, filled = false) {
       'aria-hidden': 'true',
     },
     svgEl('path', { d })
+  );
+}
+
+export function googleLogoIcon(size = 18) {
+  return svgEl(
+    'svg',
+    { class: 'icon', width: size, height: size, viewBox: '0 0 24 24', 'aria-hidden': 'true' },
+    svgEl('path', {
+      fill: '#4285F4',
+      d: 'M23.5 12.27c0-.85-.08-1.68-.22-2.48H12v4.69h6.46a5.52 5.52 0 01-2.4 3.62v3h3.88c2.27-2.09 3.56-5.17 3.56-8.83Z',
+    }),
+    svgEl('path', {
+      fill: '#34A853',
+      d: 'M12 24c3.24 0 5.95-1.07 7.94-2.9l-3.88-3c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.71-4.95H1.28v3.1A12 12 0 0012 24Z',
+    }),
+    svgEl('path', {
+      fill: '#FBBC05',
+      d: 'M5.29 14.3a7.2 7.2 0 010-4.6V6.6H1.28a12 12 0 000 10.8l4.01-3.1Z',
+    }),
+    svgEl('path', {
+      fill: '#EA4335',
+      d: 'M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 001.28 6.6l4.01 3.1C6.23 6.86 8.88 4.75 12 4.75Z',
+    })
   );
 }
 

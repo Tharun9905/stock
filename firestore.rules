@@ -1,0 +1,44 @@
+rules_version = '2';
+
+// Market Mitra — Strict per-user Cloud Firestore security rules.
+// Deploy in Firebase Console -> Firestore Database -> Rules.
+//
+// Each authenticated Google/Gmail user can ONLY read and write their own
+// progress document at /users/{uid}. All other paths are denied by default.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+
+      allow create, update: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly([
+          'version',
+          'current',
+          'part',
+          'lang',
+          'theme',
+          'days',
+          'updatedAt'
+        ])
+        && request.resource.data.version == 2
+        && request.resource.data.current is int
+        && request.resource.data.current >= 1
+        && request.resource.data.current <= 365
+        && (request.resource.data.part == 1 || request.resource.data.part == 2)
+        && request.resource.data.lang in ['te', 'en', 'both']
+        && request.resource.data.theme in ['light', 'dark']
+        && request.resource.data.days is map
+        && request.resource.data.days.size() <= 365
+        && request.resource.data.updatedAt is int;
+
+      allow delete: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Fail-closed: deny access to everything else.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

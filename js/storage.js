@@ -8,6 +8,7 @@
 
 export const STORE_KEY = 'market-mitra-v1';
 export const THEME_KEY = 'market-mitra-theme';
+export const LANG_KEY = 'market-mitra-lang';
 export const MAX_BACKUP_BYTES = 10_000_000;
 const MAX_NOTE_LENGTH = 20_000;
 const MAX_DRAFT_FIELD_LENGTH = 10_000;
@@ -146,6 +147,26 @@ export function saveTheme(theme) {
   try {
     if (theme === 'light' || theme === 'dark') {
       localStorage.setItem(THEME_KEY, theme);
+    }
+  } catch {
+    // ignore storage failures
+  }
+}
+
+export function loadLang() {
+  try {
+    const stored = localStorage.getItem(LANG_KEY);
+    if (stored === 'te' || stored === 'en' || stored === 'both') return stored;
+  } catch {
+    // ignore storage failures
+  }
+  return 'te';
+}
+
+export function saveLang(lang) {
+  try {
+    if (lang === 'te' || lang === 'en' || lang === 'both') {
+      localStorage.setItem(LANG_KEY, lang);
     }
   } catch {
     // ignore storage failures
