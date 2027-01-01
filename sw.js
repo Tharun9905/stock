@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'market-mitra-v3';
+const CACHE_NAME = 'market-mitra-v4';
 const APP_SHELL = [
   './',
   './index.html',

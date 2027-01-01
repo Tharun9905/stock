@@ -396,6 +396,9 @@ async function handleGoogleSignIn() {
     }
   } finally {
     authBusy = false;
+    if (!currentUser && dlg.open && qs('.googleBtn', dlg)) {
+      openAccountModal();
+    }
   }
 }
 
