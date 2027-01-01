@@ -18,12 +18,12 @@
 export const FIREBASE_SDK_VERSION = '13.5.1';
 
 export const FIREBASE_CONFIG = Object.freeze({
-  apiKey: 'YOUR_FIREBASE_API_KEY',
-  authDomain: 'YOUR_PROJECT_ID.firebaseapp.com',
-  projectId: 'YOUR_PROJECT_ID',
-  storageBucket: 'YOUR_PROJECT_ID.firebasestorage.app',
-  messagingSenderId: 'YOUR_MESSAGING_SENDER_ID',
-  appId: 'YOUR_FIREBASE_APP_ID',
+  apiKey: 'AIzaSyDgoj_qgcx8SDgJ5JsHJlZKJvSRHdGCtI0',
+  authDomain: 'stock-6bd33.firebaseapp.com',
+  projectId: 'stock-6bd33',
+  storageBucket: 'stock-6bd33.firebasestorage.app',
+  messagingSenderId: '612135979479',
+  appId: '1:612135979479:web:8a61a0ae36994c4b8ee392',
 });
 
 export function isFirebaseConfigured() {
