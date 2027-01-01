@@ -1,0 +1,8 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Original single-file offline export (kept locally as backup, not needed on GitHub Pages)
+Market-Mitra-365-Offline.html

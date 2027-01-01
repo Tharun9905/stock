@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="te-Latn-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- TODO(security): GitHub Pages static hosting cannot set custom HTTP response headers.
+     When deploying behind a proxy or CDN that supports custom headers, also send:
+     X-Frame-Options: DENY
+     Content-Security-Policy: frame-ancestors 'none' (alongside the directives below)
+     X-Content-Type-Options: nosniff
+     Referrer-Policy: strict-origin-when-cross-origin
+     Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=() -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#6746e8" id="themeColorMeta">
+<title>Market Mitra · 365 Days · Indian Stock Market in Tenglish</title>
+<meta name="description" content="365 days lo Indian stock market basics nerchukundam! Daily 5-minute Tenglish lessons, 1,095 MCQs, interactive calculators, and ready-to-edit Reels and carousels.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Market Mitra · 365 Days of Indian Stock Market">
+<meta property="og:description" content="Daily 5-minute Tenglish lessons, quizzes, interactive calculators, and creator-ready Reels &amp; carousels. Free, beginner-friendly, and offline-ready.">
+<meta property="og:image" content="./assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Market Mitra · 365 Days of Indian Stock Market">
+<meta name="twitter:description" content="Learn Indian stock market basics step by step in friendly Tenglish. 365 lessons, 1,095 MCQs, and creator templates.">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./assets/icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="preload" href="./assets/fonts/dm-sans-regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="./assets/fonts/dm-sans-bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="./css/styles.css" as="style">
+<link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+<a class="skipLink" href="#main">Skip to main content</a>
+<progress id="readProgress" class="readProgress" max="100" value="0" aria-hidden="true"></progress>
+
+<header class="top">
+  <div class="wrap header">
+    <button type="button" class="brand" data-act="plan" aria-label="Market Mitra home">
+      <img src="./assets/favicon.svg" width="38" height="38" alt="">
+      <span class="brandWord">Market<span class="brandAccent">Mitra</span></span>
+    </button>
+
+    <nav aria-label="Main navigation">
+      <button type="button" data-act="plan"><i data-icon="calendar"></i><span>Year Plan</span></button>
+      <button type="button" data-act="learn"><i data-icon="book"></i><span>Learn</span></button>
+      <button type="button" data-act="revision"><i data-icon="bookmark"></i><span>Revision</span></button>
+      <button type="button" data-act="notes"><i data-icon="note"></i><span>My Notes</span></button>
+    </nav>
+
+    <div class="tools">
+      <div id="streak" class="streakPill" title="Consecutive days with a completed lesson (India time)"></div>
+      <button type="button" id="themeToggle" class="iconBtn" data-act="toggleTheme" aria-label="Switch color theme" title="Toggle light/dark mode">
+        <i data-icon="moon"></i>
+      </button>
+      <button type="button" class="profile" data-act="profile" aria-label="My progress and backups" title="Progress &amp; Backup">
+        <span class="profileRing" id="profileRing"></span>
+        <i data-icon="down" data-size="16"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="storageWarning" class="banner warning" role="alert" hidden>
+  Browser storage unavailable. Progress save cheyyadaniki top-right Progress menu lo backup download cheyyi.
+</div>
+
+<div class="wrap layout">
+  <button type="button" id="mobileSeries" data-act="lessons" aria-expanded="false" aria-controls="side"></button>
+  <div class="shade" data-act="hideSide" hidden></div>
+
+  <aside id="side" class="panel" aria-label="365-Day Course lessons">
+    <div class="sideTop">
+      <div class="spread">
+        <h2>365-Day Series</h2>
+        <div class="row">
+          <strong id="percent">0%</strong>
+          <button type="button" id="closeSide" class="plain" data-act="hideSide" aria-label="Close lesson list">
+            <i data-icon="x"></i>
+          </button>
+        </div>
+      </div>
+      <progress id="progressBar" class="progressBar" max="100" value="0" aria-label="Course completion percentage"></progress>
+      <div class="spread sideMeta">
+        <span id="count">0 of 365 days completed</span>
+        <button type="button" id="clearFiltersSide" class="miniReset" data-act="clear" hidden>Reset</button>
+      </div>
+      <label class="search">
+        <i data-icon="search" data-size="18"></i>
+        <input id="query" type="search" placeholder="Search topic, term or day #" aria-label="Search lessons" autocomplete="off">
+        <kbd class="kbdHint" aria-hidden="true">/</kbd>
+      </label>
+      <div class="filters">
+        <label class="select">
+          <select id="month" aria-label="Filter by month">
+            <option value="">All months</option>
+          </select>
+          <i data-icon="down" data-size="16"></i>
+        </label>
+        <label class="select">
+          <select id="topic" aria-label="Filter by topic">
+            <option value="">All topics</option>
+          </select>
+          <i data-icon="down" data-size="16"></i>
+        </label>
+      </div>
+    </div>
+    <div id="list" role="region" aria-label="Lessons"></div>
+  </aside>
+
+  <main id="main" tabindex="-1">
+    <section class="panel loadingCard" aria-live="polite">
+      <div class="loadingSpinner" aria-hidden="true"></div>
+      <h2>Market Mitra load avuthondi...</h2>
+      <p>365 daily Tenglish lessons ready chesthunnam.</p>
+    </section>
+  </main>
+</div>
+
+<footer class="wrap siteFooter">
+  <div class="footerCard">
+    <div class="footerBrand">
+      <div class="row">
+        <img src="./assets/favicon.svg" width="28" height="28" alt="">
+        <strong>Market<span class="brandAccent">Mitra</span></strong>
+        <span class="pill subtle">365 Days</span>
+      </div>
+      <p>Indian stock market basics in friendly Tenglish. Built for curious beginners and content creators by <strong>@tharuncreations.ai</strong>.</p>
+    </div>
+    <div class="footerLinks">
+      <button type="button" class="link" data-act="plan">Year Plan</button>
+      <button type="button" class="link" data-act="random">Surprise lesson</button>
+      <button type="button" class="link" data-act="profile">Progress &amp; Backup</button>
+      <button type="button" class="link" data-act="shortcuts">Shortcuts</button>
+    </div>
+  </div>
+  <p class="disclaimer">
+    Educational purpose kosam maatrame · Real money investment advice kaadu. SEBI-registered advisor ni consult cheyyi. Your notes &amp; progress stay privately in this browser.
+  </p>
+</footer>
+
+<dialog id="dialog" aria-labelledby="dlgTitle"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<input id="backupFile" type="file" accept=".json,application/json" hidden>
+<noscript>
+  <div class="banner warning">Ee website use cheyyadaniki browser lo JavaScript enable cheyyi.</div>
+</noscript>
+
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "name": "Market Mitra · 365 Days of Indian Stock Market",
+  "short_name": "Market Mitra",
+  "description": "365 days lo Indian stock market basics nerchukundam! Daily Tenglish lessons, MCQs, interactive calculators, and ready-to-edit Reels & carousels.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f7f8fc",
+  "theme_color": "#6746e8",
+  "lang": "en-IN",
+  "categories": ["education", "finance"],
+  "icons": [
+    {
+      "src": "./assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
